@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitnarong Phengtaeng - Curriculum Vitae</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #475569;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container & Grid layout */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* Sidebar Header */
+        .profile-section {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            color: var(--primary);
+            font-size: 4rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-list i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Skills/Expertise */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background-color: #eff6ff;
+            color: var(--primary-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            transform: translateX(-5px);
+            border: 2px solid white;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            display: inline-block;
+            background: #eff6ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-org {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table Design */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--secondary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Research Items */
+        .research-item {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: #fafafa;
+        }
+
+        .research-item h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: var(--secondary);
+            margin-right: 0.5rem;
+        }
+
+        .badge.patent {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge.software {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Utility */
+        .text-justify {
+            text-align: justify;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar Column -->
+        <aside>
+            <div class="card">
+                <div class="profile-section">
+                    <div class="profile-img">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h1>ชิตณรงค์ เพ็งแตง</h1>
+                    <div class="subtitle">Mr. Chitnarong Phengtaeng</div>
+                    <p>ประธานหลักสูตรสาขาวิชาวิศวกรรมคอมพิวเตอร์<br>มหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
+                </div>
+
+                <div class="contact-section">
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-location-dot"></i> คณะเทคโนโลยีอุตสาหกรรม ม.ราชภัฏพิบูลสงคราม
+                            จ.พิษณุโลก</li>
+                        <li><i class="fa-solid fa-graduation-cap"></i> นักวิชาการ, วิศวกร (Pracademic)</li>
+                        <li><i class="fa-brands fa-medium"></i> @chitnarongphengtaeng</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-lightbulb"></i> ความเชี่ยวชาญหลัก</h2>
+                <div class="skills-grid">
+                    <span class="skill-tag">Internet of Things (IoT)</span>
+                    <span class="skill-tag">Software Engineering</span>
+                    <span class="skill-tag">Industrial Automation</span>
+                    <span class="skill-tag">Computer Engineering</span>
+                    <span class="skill-tag">Artificial Intelligence</span>
+                    <span class="skill-tag">Smart Farming</span>
+                    <span class="skill-tag">Deep Learning / Vision</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-certificate"></i> ใบรับรองและมาตรฐาน</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">2568</span>
+                        <div class="timeline-title">Microsoft Azure AI Solution</div>
+                        <div class="timeline-org">Microsoft</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2566</span>
+                        <div class="timeline-title">ช่างซ่อมไมโครคอมพิวเตอร์ (ระดับ 1)</div>
+                        <div class="timeline-org">กรมพัฒนาฝีมือแรงงาน</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2566</span>
+                        <div class="timeline-title">ช่างควบคุมระบบ PLC (ระดับ 1)</div>
+                        <div class="timeline-org">กรมพัฒนาฝีมือแรงงาน</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2565</span>
+                        <div class="timeline-title">ICDL Online Collaboration</div>
+                        <div class="timeline-org">ICDL Thailand</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Column -->
+        <main>
+            <div class="card">
+                <h2><i class="fa-solid fa-user"></i> ประวัติและแนวคิดการทำงาน</h2>
+                <p class="text-justify">
+                    นักวิชาการที่มีความเชี่ยวชาญด้านวิศวกรรมคอมพิวเตอร์ อินเทอร์เน็ตของสรรพสิ่ง (IoT)
+                    และวิศวกรรมซอฟต์แวร์ ผสมผสานความเชี่ยวชาญทางทฤษฎีและทักษะเชิงปฏิบัติ (Pracademic)
+                    เพื่อสร้างนวัตกรรมตอบโจทย์ท้องถิ่น ยกระดับมาตรฐานทางวิชาการ มุ่งเน้นการเปลี่ยนผ่านจาก Industrial 3.0
+                    (PLC/Automation) สู่ยุค 4.0 (Cloud AI/IoT)
+                </p>
+                <p class="text-justify">
+                    มีผลงานโดดเด่นในการสร้าง "เครื่องมือ"
+                    ทางการศึกษาและการบูรณาการเทคโนโลยีสมัยใหม่ระดับสูงลงสู่การแก้ปัญหาเศษฐกิจฐานรากและชุมชนอย่างยั่งยืน
+                </p>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-book-open"></i> ประวัติการศึกษา</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ระดับการศึกษา</th>
+                                <th>สาขาวิชา</th>
+                                <th>สถาบัน</th>
+                                <th>ปี พ.ศ.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>นิสิตปริญญาเอก (Ed.D.)</td>
+                                <td>การบริหารการศึกษา</td>
+                                <td>มหาวิทยาลัยราชภัฏเพชรบุรี</td>
+                                <td>ปัจจุบัน</td>
+                            </tr>
+                            <tr>
+                                <td>ปริญญาโท (วศ.ม.)</td>
+                                <td>วิศวกรรมคอมพิวเตอร์</td>
+                                <td>มหาวิทยาลัยเชียงใหม่</td>
+                                <td>2558</td>
+                            </tr>
+                            <tr>
+                                <td>ปริญญาตรี (วท.บ.)</td>
+                                <td>คอมพิวเตอร์อุตสาหกรรม</td>
+                                <td>มหาวิทยาลัยราชภัฏพิบูลสงคราม</td>
+                                <td>2554</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-microchip"></i> นวัตกรรมและทรัพย์สินทางปัญญา</h2>
+
+                <div class="research-item">
+                    <span class="badge patent">อนุสิทธิบัตร (20781)</span>
+                    <span class="badge">จดทะเบียนปี 2566</span>
+                    <h4>อุปกรณ์และระบบตรวจจับการทำงานของเกลียวท่อลำเลียงข้าวของรถเกี่ยวนวดข้าว</h4>
+                    <p>ระบบแจ้งเตือนดิจิทัลเชื่อมต่อเซนเซอร์
+                        ช่วยลดค่าใช้จ่ายในการซ่อมบำรุงและเพิ่มประสิทธิภาพให้กับเครื่องจักรกลเกษตร (Smart Farming)</p>
+                </div>
+
+                <div class="research-item">
+                    <span class="badge software">ลิขสิทธิ์ซอฟต์แวร์</span>
+                    <span class="badge">ปี 2568</span>
+                    <h4>แอปพลิเคชัน ลอยดี (LoyDi)</h4>
+                    <p>แพลตฟอร์มสำหรับการลอยกระทงดิจิทัล
+                        นำเทคโนโลยีมารักษาสถาปัตยกรรมทางวัฒนธรรมควบคู่การอนุรักษ์สิ่งแวดล้อม</p>
+                </div>
+
+                <div class="research-item">
+                    <span class="badge software">ลิขสิทธิ์ซอฟต์แวร์</span>
+                    <span class="badge">ปี 2568</span>
+                    <h4>แอปพลิเคชัน พร้อมโก (Prompt GO)</h4>
+                    <p>ระบบเรียกใช้รถไฟฟ้าอัจฉริยะ บูรณาการเทคโนโลยี IoT
+                        และระบบขนส่งมวลชนภายในมหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-flask"></i> งานวิจัยเชิงวิชาการที่สำคัญ</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">2567</span>
+                        <div class="timeline-title">การเสริมความปลอดภัยด้วยการตรวจสอบการสวมหมวกกันน็อคและระบุป้ายทะเบียน
+                        </div>
+                        <div class="timeline-org">ด้วยเทคโนโลยีปัญญาประดิษฐ์ (Deep Learning & Computer Vision)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2567</span>
+                        <div class="timeline-title">เว็บแอปพลิเคชันเพื่อจัดการคำสั่งซื้อในธุรกิจค้าส่งอาหารสด</div>
+                        <div class="timeline-org">พัฒนาระบบเทคโนโลยีสารสนเทศเพื่อด้านโลจิสติกส์และซัพพลายเชน</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2562</span>
+                        <div class="timeline-title">อัลกอริทึมสำหรับคัดแยกมะม่วงด้วยการประมวลผลภาพและนาอีฟเบย์</div>
+                        <div class="timeline-org">ประยุกต์ Image Processing เข้ากับอุตสาหกรรมอาหาร การเกษตร</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2558</span>
+                        <div class="timeline-title">SimTEST: A Simulation game approach for software testing education
+                        </div>
+                        <div class="timeline-org">วิทยานิพนธ์ระดับปริญญาโท - นวัตกรรมการศึกษาด้านการทดสอบซอฟต์แวร์</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-handshake"></i> บริการวิชาการ</h2>
+                <p>
+                    เป็นผู้เชี่ยวชาญด้าน IoT, Software Engineering และ Automation ในระบบ "คลินิกเทคโนโลยี" ของกระทรวง
+                    อว. และมีบทบาทจัดค่ายวิศวกรรม รวมถึงเป็นกรรมการวิทยานิพนธ์ภายนอกสถาบันและผู้ทดสอบมาตรฐานฝีมือแรงงาน
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
